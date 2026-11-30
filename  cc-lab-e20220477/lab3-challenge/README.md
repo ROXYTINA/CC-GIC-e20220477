@@ -10,19 +10,19 @@
 
 ## 1. Bucket
 
-![Bucket list](../Lab3/images/01-bucket.png)
+![Bucket list](images/01-bucket.png)
 
 ## 2. Object ownership
  
-![Object Ownership](../Lab3/images/02-object-ownership.png)
+![Object Ownership](images/02-object-ownership.png)
 
 ## 3. Public access policy
 
-![Bucket policy](../Lab3/images/03a-bucket-policy.png)
+![Bucket policy](images/03a-bucket-policy.png)
 
-![Public object loaded in the browser](../Lab3/images/03b-public-object.png)
+![Public object loaded in the browser](images/03b-public-object.png)
 
-![Private object denied](../Lab3/images/03c-private-object.png)
+![Private object denied](images/03c-private-object.png)
 
 My policy is in [bucket-policy.json](bucket-policy.json). Explain which line limits public access to the `public/` folder:
 
