@@ -12,6 +12,10 @@ id_ed25519.*
 credentials
 *.credentials
 
+.terraform/
+*.tfstate*
+*.zip
+
 # Secrets and environment files
 .env
 .env.*
