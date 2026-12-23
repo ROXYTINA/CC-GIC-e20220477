@@ -3,8 +3,8 @@
 - **Student name:** Sreng Sopheakanha
 - **Student ID:** e20220477
 - **Learner Lab user name:** SRENG_SOPHEAKANHA
-- **Build environment used:** Cloud9 / EC2 instance
-- **Date completed:** 22/12/2026
+- **Build environment used:** EC2 instance
+- **Date completed:** 23/12/2026
 
 ---
 
@@ -39,17 +39,37 @@
 
 ## Questions
 
-1. Put these in the order they happen and say what each does: `docker push`, `docker build`, `docker login`, `docker tag`.
-2. What is the difference between the ECR **repository**, the ECS **task definition**, a **task** and the ECS **service**?
-3. `ecs-task-sg` allows port 5000 only from `alb-sg`. What would happen if you opened `http://<task-public-IP>:5000` directly in your browser? Why is this rule safer than allowing port 5000 from anywhere?
-4. Why must the target group use the target type **IP addresses** for Fargate tasks?
-5. Stop one of the two tasks in the console (optional). What does the service do, and why?
+**1. Put these in order and say what each does.**
+
+1. `docker login`: signs Docker in to the private ECR registry, using a temporary password from AWS, so it is allowed to push.
+2. `docker build`: creates an image from the Dockerfile and the application files.
+3. `docker tag`: gives the local image a second name that contains the ECR repository URI and the tag `latest`.
+4. `docker push`: uploads the tagged image to the ECR repository.
+
+**2. What is the difference between these?**
+
+- **ECR repository:** stores the Docker images.
+- **ECS task definition:** the blueprint of a task. It lists the image, CPU, memory, ports and IAM roles.
+- **Task:** a running copy of a task definition, with its container(s).
+- **ECS service:** keeps the desired number of tasks running (2 in this lab), replaces failed tasks and registers them with the load balancer.
+
+**3. What happens if you open `http://<task-public-IP>:5000` directly?**
+
+The page does not load and the browser times out, because `ecs-task-sg` only accepts port 5000 from resources in `alb-sg`. This is safer than allowing anywhere, because users cannot bypass the load balancer and reach the containers directly, so there is less exposure to attacks.
+
+**4. Why must the target group use IP addresses for Fargate tasks?**
+
+With Fargate we do not manage any EC2 instances. Each task gets its own network interface and private IP address, so the load balancer has no instance to register and sends traffic to the task's IP.
+
+**5. What does the service do if you stop one task, and why?**
+
+The service starts a new task to replace it, because the desired count is 2 and only 1 is running. When the new task starts, it is registered in the target group and receives traffic after passing health checks. The other task keeps serving requests in the meantime.
 
 
 ## Clean up
 
-- [ ] ECS service and cluster deleted.
-- [ ] Load balancer and target group deleted.
-- [ ] Cloud9 environment (or EC2 build instance) deleted.
-- [ ] ECR repository deleted.
-- [ ] Security groups `ecs-task-sg` and `alb-sg` deleted.
+- [X] ECS service and cluster deleted.
+- [X] Load balancer and target group deleted.
+- [X] Cloud9 environment (or EC2 build instance) deleted.
+- [X] ECR repository deleted.
+- [X] Security groups `ecs-task-sg` and `alb-sg` deleted.
